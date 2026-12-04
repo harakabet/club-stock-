@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="English"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Club Stock App</title><style>*{box-sizing:border-box}body{font-family:sans-serif;margin:0;background:#f1f5f9;color:#111}header{background:#0f766e;color:#fff;padding:16px;text-align:center}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.9}.wrap{padding:12px;max-width:600px;margin:auto}.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px #0001}h2{margin:0 0 10px;font-size:18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:12px;text-align:center}.stat b{font-size:20px;display:block}.stat span{font-size:12px;color:#555}input,select{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;margin-bottom:8px;font-size:15px}button{width:100%;padding:12px;border:0;border-radius:8px;background:#0f766e;color:#fff;font-weight:700;font-size:15px}button.out{background:#fff;color:#0f766e;border:1px solid #0f766e;margin-top:6px}.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{background:#e2e8f0;color:#111;padding:10px}.tabs button.on{background:#0f766e;color:#fff}.item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:10px 0}.item:last-child{border:0}.item small{color:#666}.del{background:#fee2e2;color:#b91c1c;width:auto;padding:6px 10px}.row{display:flex;gap:8px}.row>*{flex:1}.big{font-size:22px;font-weight:800;text-align:center}</style></head>
+<body><header><h1>🏪 Club Stock App</h1><p>Duka la Club - Stock, Wanachama & Mauzo</p></header><div class="wrap">
+<div class="tabs"><button id="t1" class="on" onclick="show('dash')">Dashboard</button><button id="t2" onclick="show('stock')">Stock</button><button id="t3" onclick="show('members')">Wanachama</button><button id="t4" onclick="show('sales')">Mauzo</button></div>
+
+<div id="dash"><div class="card"><h2>📊 Muhtasari wa Leo</h2><div class="grid"><div class="stat"><b id="sStock">0</b><span>Bidhaa Stock</span></div><div class="stat"><b id="sMembers">0</b><span>Wanachama</span></div><div class="stat"><b id="sSales">KSh 0</b><span>Mauzo Leo</span></div><div class="stat"><b id="sProfit">KSh 0</b><span>Faida</span></div></div></div>
+<div class="card"><h2>➕ Uza Haraka</h2><select id="qs"></select><input id="qq" type="number" value="1" placeholder="Idadi"><button onclick="quickSale()">UZA SASA</button></div>
+<div class="card"><h2>📦 Stock Chini</h2><div id="low"></div></div></div>
+
+<div id="stock" style="display:none"><div class="card"><h2>➕ Ongeza Bidhaa</h2><input id="pName" placeholder="Jina la bidhaa - mf. Sukari"><div class="row"><input id="pBuy" type="number" placeholder="Bei ya kununua"><input id="pSell" type="number" placeholder="Bei ya kuuza"></div><div class="row"><input id="pQty" type="number" placeholder="Idadi"><input id="pMin" type="number" placeholder="Min (tahadhari)"></div><button onclick="addProduct()">ONGEZA BIDHAA</button></div><div class="card"><h2>📦 Orodha ya Stock</h2><div id="plist"></div></div></div>
+
+<div id="members" style="display:none"><div class="card"><h2>👥 Ongeza Mwanachama</h2><input id="mName" placeholder="Jina kamili"><input id="mPhone" placeholder="Simu - 07..."><input id="mContrib" type="number" placeholder="Mchango KSh"><button onclick="addMember()">ONGEZA MWANACHAMA</button></div><div class="card"><h2>👥 Wanachama</h2><div id="mlist"></div></div></div>
+
+<div id="sales" style="display:none"><div class="card"><h2>🧾 Rekodi Mauzo</h2><select id="ss"></select><input id="sq" type="number" value="1" placeholder="Idadi"><select id="sb"><option value="Cash">Cash</option><option value="M-Pesa">M-Pesa</option><option value="Deni">Deni / Mkopo</option></select><button onclick="addSale()">REKODI MAUZO</button></div><div class="card"><h2>🧾 Historia ya Mauzo</h2><div id="slist"></div><button class="out" onclick="clearSales()">Futa Historia</button></div></div>
+<p style="text-align:center;color:#888;font-size:12px">Data inahifadhiwa kwenye simu yako • Club Stock v1.0</p></div>
+<script>
+let P=JSON.parse(localStorage.getItem('clubP')||'[]'),M=JSON.parse(localStorage.getItem('clubM')||'[]'),S=JSON.parse(localStorage.getItem('clubS')||'[]');
+function save(){localStorage.setItem('clubP',JSON.stringify(P));localStorage.setItem('clubM',JSON.stringify(M));localStorage.setItem('clubS',JSON.stringify(S));render()}
+function fmt(n){return 'KSh '+Number(n||0).toLocaleString()}
+function show(t){['dash','stock','members','sales'].forEach(x=>document.getElementById(x).style.display=x==t?'block':'none');['t1','t2','t3','t4'].forEach((x,i)=>document.getElementById(x).className=['dash','stock','members','sales'][i]==t?'on':'');}
+function addProduct(){let n=pName.value.trim(),b=+pBuy.value,s=+pSell.value,q=+pQty.value,m=+pMin.value||5;if(!n||!s)return alert('Jaza jina na bei ya kuuza');P.push({id:Date.now(),n,b,s,q,m});pName.value=pBuy.value=pSell.value=pQty.value=pMin.value='';save();alert('Bidhaa imeongezwa!')}
+function addMember(){let n=mName.value.trim(),p=mPhone.value.trim(),c=+mContrib.value||0;if(!n)return alert('Jaza jina');M.push({id:Date.now(),n,p,c});mName.value=mPhone.value=mContrib.value='';save();alert('Mwanachama ameongezwa!')}
+function addSale(){let id=+ss.value,q=+sq.value||1,by=sb.value;let pr=P.find(x=>x.id==id);if(!pr)return alert('Chagua bidhaa');if(pr.q<q)return alert('Stock haitoshi! Ziko '+pr.q);pr.q-=q;S.unshift({id:Date.now(),n:pr.n,q,total:pr.s*q,profit:(pr.s-pr.b)*q,by,date:new Date().toLocaleString('sw-KE')});save();alert('Umeuza '+pr.n+' x'+q+' = '+fmt(pr.s*q))}
+function quickSale(){ss.value=qs.value;sq.value=qq.value;addSale()}
+function delP(id){if(confirm('Futa bidhaa?')){P=P.filter(x=>x.id!=id);save()}}
+function delM(id){if(confirm('Futa mwanachama?')){M=M.filter(x=>x.id!=id);save()}}
+function clearSales(){if(confirm('Futa mauzo yote?')){S=[];save()}}
+function render(){
+let today=new Date().toDateString();let ts=S.filter(x=>new Date(x.id).toDateString()==today);
+sStock.textContent=P.reduce((a,x)=>a+x.q,0);sMembers.textContent=M.length;sSales.textContent=fmt(ts.reduce((a,x)=>a+x.total,0));sProfit.textContent=fmt(ts.reduce((a,x)=>a+x.profit,0));
+qs.innerHTML=ss.innerHTML=P.map(x=>`<option value="${x.id}">${x.n} - ${fmt(x.s)} (ziko ${x.q})</option>`).join('')||'<option>Hamna bidhaa</option>';
+low.innerHTML=P.filter(x=>x.q<=x.m).map(x=>`<div class="item"><span>⚠️ ${x.n} <small>zimebaki ${x.q}</small></span><b>${fmt(x.s)}</b></div>`).join('')||'✅ Stock yote iko sawa';
+plist.innerHTML=P.map(x=>`<div class="item"><span><b>${x.n}</b><br><small>Nunua ${fmt(x.b)} • Uza ${fmt(x.s)} • Ziko ${x.q}</small></span><button class="del" onclick="delP(${x.id})">Futa</button></div>`).join('')||'Hamna bidhaa bado';
+mlist.innerHTML=M.map(x=>`<div class="item"><span><b>${x.n}</b><br><small>${x.p} • Mchango ${fmt(x.c)}</small></span><button class="del" onclick="delM(${x.id})">Futa</button></div>`).join('')||'Hamna wanachama';
+slist.innerHTML=S.slice(0,20).map(x=>`<div class="item"><span><b>${x.n} x${x.q}</b><br><small>${x.date} • ${x.by}</small></span><b>${fmt(x.total)}</b></div>`).join('')||'Hamna mauzo';
+}render();
+</script></body></html>
